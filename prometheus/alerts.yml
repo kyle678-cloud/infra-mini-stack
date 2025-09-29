@@ -1,0 +1,11 @@
+groups:
+- name: basic-alerts
+  rules:
+  - alert: HighCPUUsage
+    expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High CPU usage (>80% for 5m)"
+      description: "Instance {{ $labels.instance }} CPU > 80%"

@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Docker
+*.log
+
+# Grafana/Prometheus data (if added later)
+data/
